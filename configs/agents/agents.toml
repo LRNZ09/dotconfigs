@@ -9,11 +9,11 @@ agents = ["claude", "opencode", "pi", "vscode"]
 # Supply-chain gate: unpinned sources re-resolve to latest on every install, so
 # require commits to age 7 days first. My own repo skips the gate.
 minimum_release_age = 10080
-minimum_release_age_exclude = ["LRNZ09/*"]
+minimum_release_age_exclude = ["beautifoo/skills"]
 
 [trust]
-github_orgs = ["getsentry", "LRNZ09", "mattpocock", "anthropics"]
-github_repos = ["vercel-labs/skills"]
+github_orgs = ["getsentry", "mattpocock", "anthropics"]
+github_repos = ["beautifoo/skills", "vercel-labs/skills"]
 
 [[skills]]
 name = "dotagents"
@@ -59,7 +59,7 @@ source = "anthropics/skills"
 
 [[skills]]
 name = "*"
-source = "LRNZ09/skills"
+source = "beautifoo/skills"
 
 [[skills]]
 name = "find-skills"         # search and vet skills.sh skills before adding them
