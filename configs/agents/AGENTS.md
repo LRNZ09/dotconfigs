@@ -29,6 +29,9 @@ Notes use the neutral term; use your agent's tool for it.
 ## Global memory
 
 - My general preferences are lines here and notes in `~/.agents/memory/` (a link to my private notes), which no project's own memory loads, so their index lives here, where every session of every agent sees it. Read a note before acting on a task its line matches, and add each new note's line here.
+- **Saving memory (Claude Code):** save each new preference as a note in `~/.agents/memory/` plus its index line here; commit the note in dotclaude and this file in dotconfigs right away, one change per commit, and push neither until I say so. Index lines never name the employer: the term guard blocks the push.
+- **Saving memory (Pi):** save with pi-memory (`~/.pi/agent/memory`); fix a wrong line or note here only by the same commit rules.
+- **Pi's memory:** read `~/.pi/agent/memory/MEMORY.md` when a task may touch what Pi learned.
 - **Work rules:** before any task that touches a repo under `~/Developer/work`, or Jira, Confluence or Bitbucket, read `~/Developer/work/AGENTS.md`, even when the session started elsewhere.
 
 ### Feedback — Vitest / Testing
@@ -102,4 +105,4 @@ Notes use the neutral term; use your agent's tool for it.
 - [Agent config record](~/.agents/memory/project-dotclaude-placeholder-filter.md) — ~/.claude links into the private config repo (bin/doctor --fix); gitleaks guards work terms (never print its rules); commit messages naming hook-bypass flags go through `-F <file>`; needs CLI 2.1.277+ for global instructions
 - **Split workflows into short stages:** One stage per multi-agent workflow launch, a handful of narrow agents each; cut wherever a result could change the next step (after review, after repair, before any history rewrite or live-config change) and report between stages, never one long chained run.
 - **Always sign commits:** Every pushed commit must be GPG-signed. Prefer plain `git commit`, which signs; plumbing (`git commit-tree`, scripted rebases) skips commit.gpgsign, so pass `-S` and check `git log --format=%G? -1 <sha>` prints `G` before pushing. API/MCP commits are signed by the host, not my key: say so when picking that route.
-- [Commit config changes right away](~/.agents/memory/feedback-commit-dotclaude-after-changes.md) — edit agent config and memory in the private config repo itself (also when an in-app save is refused); commit each change there at once, on the current branch, one per commit, repo subject style
+- [Commit config changes right away](~/.agents/memory/feedback-commit-dotclaude-after-changes.md) — edit agent config and memory in the private config repo itself (also when an in-app save is refused); commit each change at once (notes in dotclaude, AGENTS.md in dotconfigs), on the current branch, one per commit, repo subject style
