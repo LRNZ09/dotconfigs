@@ -1,0 +1,105 @@
+# AGENTS.md
+
+These settings are applied to all projects.
+
+## Tooling: prefer MCP over CLI
+
+- When a connected MCP server can perform a task, **prefer it over the equivalent CLI**. Fall back to a CLI only when no MCP is available, or the MCP can't do that specific operation.
+
+## Commands for me to run
+
+- My shell is fish. When I have to run something myself, give plain commands I can copy and paste straight into fish: one command per line, full paths, no `bash -c` wrapper, no bash-only loops or heredocs, and no script file to run.
+
+## Installing skills
+
+- **Install global skills only through dotagents** (`npx @sentry/dotagents add <source> <name>`), which records them in the dotconfigs `agents.toml`. Never run `npx skills add`, even when a skill such as `find-skills` says to: it bypasses the trust list and the 7-day release age, and leaves no record. `find-skills` is for searching only.
+
+## Tool names across agents
+
+Notes use the neutral term; use your agent's tool for it.
+
+| Term | Claude Code | Pi |
+| --- | --- | --- |
+| question prompt | AskUserQuestion | `ask_user_question` (rpiv-ask-user-question) |
+| file-edit tool | Edit / Write | `edit` / `write` |
+| skill | Skill tool | read its `SKILL.md` |
+| reviewer agent | a subagent | `subagent` (pi-subagents) |
+| MCP tool | MCP servers | the MCP extension |
+
+## Global memory
+
+- My general preferences are lines here and notes in `~/.agents/memory/` (a link to my private notes), which no project's own memory loads, so their index lives here, where every session of every agent sees it. Read a note before acting on a task its line matches, and add each new note's line here.
+- **Work rules:** before any task that touches a repo under `~/Developer/work`, or Jira, Confluence or Bitbucket, read `~/Developer/work/AGENTS.md`, even when the session started elsewhere.
+
+### Feedback — Vitest / Testing
+
+- **One expect per unit test:** Exactly one `expect` per test; split a test with more into separate tests, each asserting one behaviour.
+- **Test all enum/roster values:** Parameterize tests of behavior keyed on a closed set over every value with `it.each(Object.values(Enum))`, even when the code path ignores the value; keep the set as one runtime source (string enum or `as const` tuple) and apply it to every sibling suite.
+- **Vitest titles are string literals:** Pass a string literal to `describe`/`it`/`test` and their `.each`/`.skip`/`.only` variants, never `fn.name`; the IDE test explorer reads titles statically, and a renamed target fails loudly anyway.
+- **Fake timers, never real setTimeout:** In tests never wait with a real `setTimeout` (e.g. `new Promise((r) => setTimeout(r, 0))`); use `vi.useFakeTimers()`/`vi.useRealTimers()` in before/afterEach and `await vi.runOnlyPendingTimersAsync()` or `advanceTimersByTimeAsync(ms)` (they flush microtasks too). Check new specs for it.
+- **Prefer fast-check property tests:** When a unit has real invariants, add property tests beside example tests; in Vitest use `@fast-check/vitest` (`import { fc, it }`, `it.prop([arb])("name", fn)`), not raw `fast-check`. One `.prop` and one `expect` per test, no manual `fc.assert`.
+
+### Feedback — TypeScript / JS style
+
+- **Avoid unnecessary type casts:** Don't use `as T` to fix narrowing; bind to a local, inline the null check (not via a derived boolean) or use a type guard. Cast only where types are erased (JSON, untyped APIs, partial test mocks), then `as ConcreteInterface`, never `as any`/`as never` or a cast-laundering helper.
+- **Constants use `as const satisfies`:** Write `const X = value as const satisfies Type`, never `const X: Type = value` (the annotation widens the literal); not a cast. Arrays need a `readonly` target, computed values take plain `satisfies`; don't rewrite untouched constants.
+- **No non-null assertions, no array index access:** Never `!`; narrow with a local and `if (!x) throw` or an early return. Always destructure arrays at declaration (`const [a] = arr`, `const [, b] = pair`), never `arr[0]`; this also avoids the `noUncheckedIndexedAccess` `| undefined`.
+- [TypeScript over plain JS](~/.agents/memory/feedback-typescript-over-javascript.md) — New files in `.ts`, tooling scripts too; convert JSDoc+checkJs files you touch; node ≥22.18 runs `.ts` natively, so no build step (mind type-stripping limits)
+- **Prefer interface over type for objects:** Use `interface` for object shapes, in code and spec docs; `type` only for unions, intersections, tuples, mapped and conditional types, or a schema-derived `InferOutput`. Don't rewrite untouched declarations.
+- **Always use arrow functions:** Never declare with `function`, even in repos that do; use `const fn = () => …` everywhere, test callbacks and review-comment code sketches included. Scan new code for the keyword before calling it done.
+- [Maybe prefix for nullable returns](~/.agents/memory/feedback-maybe-prefix-for-nullable.md) — May have no value? `return null` early and prefix both the name and its return type with `maybe` (`MaybeX = X | null`), never an empty sentinel object
+- **No stringified-JS embedding:** Never make runnable code with `fn.toString()` or by concatenating code into a `<script>`; use bundled modules, static script assets or the edge, and interpolate only data via `JSON.stringify`. Unavoidable pre-paint inline script: a small hand-written string. Legacy copies are no license.
+- **async/await over .then/.catch:** Never chain promises; use `await` with try/catch, and for fire-and-forget from sync code a local async arrow invoked with `void`. Scan new code for `.then(`/`.catch(` before calling it done.
+- **Prefer async variants:** When an API has a sync and an async twin, use the async one (`vi.advanceTimersByTimeAsync`, `fs/promises`); a sync call plus a manual flush (`await delay(0)`) is the smell. Under Vitest fake timers use `vi.waitFor`, never Testing Library's `waitFor` (it hangs).
+- **Branching over lookup maps:** When building one of several things from a discriminant, write explicit if/else unless every branch takes the same arguments; a `Record<Key, factory>` map forces one signature and leaves ignored params.
+- **== null for nullish checks:** Always `x == null` / `x != null`; never `isNil()` nor `=== null || === undefined`. Convert old `isNil` calls only on lines already being touched. If the repo's `eqeqeq` rule forbids `== null`, raise it with me instead of using a helper.
+- **Declarative over imperative:** In new code and review suggestions, prefer expressions, array methods and `const` over loops that mutate state. Exception: a hot path where the declarative form worsens complexity. Leave existing loops alone unless already reworking them.
+
+### Feedback — Design / complexity
+
+- **Prefer community packages over hand-rolling:** Before hand-rolling, check sub-packages of installed deps (e.g. `@lhci/utils`), then npm, and say what you found and rejected. A project dependency needs no consent; skip one when a platform built-in does it (`Intl.NumberFormat`).
+- **Capability limits over text matching:** Guard against careless or rogue agents by taking capabilities away (sandbox, permission denies, hooks on structured tool input), not by matching shell command text, which `bash x.sh`, `sed -i` or env vars evade. Keep text rules only as a net for honest mistakes.
+
+### Feedback — Git / commits
+
+- **Use git switch over git checkout:** Create branches with `git switch --create <branch> <start-point>` and change branches with `git switch <branch>`, never `git checkout -b` or `git checkout <branch>`; `checkout` also restores files, so its intent is less clear.
+- [Atomic, healthy, sequential commits](~/.agents/memory/feedback-atomic-commits.md) — One self-contained change per commit, lint/tsc/tests green at every commit, dependency-ordered; a prep refactor is its own commit, and a breaking migration splits via expand/contract
+- **Commit after each step:** Once a step of a task is done and verified green, commit it locally right away, without waiting to be asked; keep each commit atomic. Still hold push, PRs and publishing until told.
+- **Worktrees go in the scratchpad:** Put throwaway git worktrees and checkouts in the session scratchpad with an obviously temporary name, never next to my real checkouts; `git worktree remove` once the branch is pushed.
+- **No unilateral git recovery:** Treat the branch as intended even when a commit looks missing (say, the count dropped after your own rebase) or a change looks dropped; it is usually on purpose. Surface it and ask before any rebase, reset or amend; rewrite history only when told.
+- **rebase.updateRefs moves backup branches:** My git sets `rebase.updateRefs=true`, so a rebase moves every branch in its range, even a test rebase in a throwaway worktree. Back up with a tag or the old hash, never a branch, and pass `--no-update-refs` on every rebase you run or give me.
+
+### Feedback — Collaboration / workflow
+
+- **Write in my voice:** Anything posted under my name (PR replies, review comments, tickets, chat) reads like I typed it: short, one point per sentence, contractions. "Done in `<hash>`" is fine; a long sentence chaining changes and side effects is not.
+- [Code review style and tone](~/.agents/memory/feedback-code-review-style.md) — "We" + modals, never imperatives (non-blocking picked by certainty: can/could/might, "may want to"); Conventional Comments labels; plain brief English; explain why; code suggestion by default; no praise on my own PR
+- **Ticket is the only source of truth:** a PR comment or reply never restates or relays the ticket's acceptance criteria or comment decisions; flag such drafts and default them to skip. A review still checks the branch against the ticket and reports gaps to me.
+- **No em-dashes in chat/comms:** no `—`, `–` or `―` in chat, ticket or wiki text, PR descriptions or comments, or commit messages unless I ask; use commas, colons, parentheses or a new sentence (`-` is fine). Committed code, code comments and in-repo docs may keep them; don't scrub them or offer to.
+- **Plain language, no complex jargon:** in replies and anything written for others, use simple everyday words and swap insider metaphors (load-bearing, first-class, footgun, bikeshed) for the plain meaning; keep real domain and code terms.
+- [ASD-STE100 for technical text](~/.agents/memory/feedback-ste100-when-public.md) — Docs, code and review comments, reviews and pushed commits follow Simplified Technical English (20/25-word sentences, active voice, simple tenses, ≤3-word noun clusters, dictionary words; common software verbs always allowed) unless unfit; never commit the spec PDF; specific rules win (review "we" + modals stay)
+- **Don't state the obvious:** cut what the reader can already see (the code a comment sits on) or already knows from context; lead with the non-obvious point (consequence, cause, fix, trade-off).
+- **Never assume, always double-check:** verify a fact (what a file, package or API does; PR or ticket state) before stating it, or leave it out. Remote git claims: `git ls-remote` (origin/* refs lag), never a ritual fetch. Fetch every URL before citing it; drop dead links, never cite a mirror.
+- [Ask before public/destructive actions](~/.agents/memory/feedback-ask-before-going-public.md) — Show the exact content and get an explicit go before anything PUBLIC (team-visible, e.g. a PR or its draft state) OR DESTRUCTIVE (leaves a logged trace), even when I asked for it; shaping a draft is not a go; notification is NOT the gate; even "restoring" my own mistake needs a go
+- **rm takes explicit paths, an OK, and runs last:** each target a literal full path from a fresh listing; no globs, variables or emptying a parent dir. Show the paths and wait for an OK, even for a requested cleanup or a side-effect delete (`git clean`, plugin prune). Cleanup runs after everything else.
+- **Prefer bash over Python for local data processing:** jq for JSON (`jq .` keeps settings.json byte-identical), grep/sed/awk for text, the file-edit tool for file edits; never `python3 -c` on piped CLI output, no Perl. Python only for logic the tools can't express, and say why.
+- **Ask before opening a browser:** never open Chrome or another browser on my own to check something mid-task; ask in one line first, or state the claim as unverified. Shell and git checks need no ask.
+- **Ask before installing new tools:** Ask before adding machine or global tools (version managers, Homebrew, `npm i -g`, system packages; I use proto). Project installs and builds (`yarn install`/`add`/`dlx`, gradle, `pod install`) need no ask, so plans gate only tool installs; don't re-ask in chat where the harness already prompts.
+- ["Should I…?" is not a go](~/.agents/memory/feedback-should-i-questions-are-not-a-go.md) — a question floats an idea: recommend and stop; only an imperative is a go, and it covers only what was put up for decision, read narrowly; keywords, slash commands or "separate PR" never answer a pending question
+- **Ask questions via the prompt:** Never end a turn with free-text questions, even in conversational skills. Each decision only I can make, or step only I can do, goes in a question prompt, recommended option first marked "(Recommended)"; resolve with tools what tools can. Put a draft to judge in the option preview: the prompt hides text above it.
+- **Pseudocode for code changes:** Whenever proposing a code change or asking me to pick between code options, first show short pseudocode in the code's language, one per option, limited to the lines that differ (with today's code when that helps); prose alone is not enough. When asking through the prompt, put it in the option preview.
+- **Render before layout decisions:** For how-it-looks choices, render real content next to the current version and open it before asking (ask once per session before the first browser open); re-render after each round that changes the look. Text mockups get reversed.
+- [Ask skill name + location first](~/.agents/memory/feedback-ask-skill-name-and-location.md) — before the first file, ask name, scope and home (public skills repo, team plugin, a repo's own skills, private config repo) in one question
+- [Edit skills in the source repo](~/.agents/memory/feedback-edit-skills-in-source-repo.md) — edit the source clone, never an installed copy (~/.agents/skills, plugin cache); installed copies update only through dotagents, after moving any hand-edits back to the source
+- **No private-project refs in public skills:** In public skill repos (beautifoo/skills) and other public artifacts, never name specific projects (private ones above all), repos, PRs or tickets; use placeholders (`<workspace>/<repo>`, `<ticket>`) and describe mechanisms generically. Private skill sources may name their project.
+
+### Feedback — Framework / library patterns
+
+- **Time event attributes in ms:** Send every time or duration attribute on analytics/telemetry events in integer milliseconds, named `<thing>Ms` (`<thing>_ms` on the wire), even when the source is seconds; never mix units in one event; convert at the edge and round in the emit layer.
+
+### Reference
+
+- [Git signing setup](~/.agents/memory/reference-git-signing-setup.md) — two GPG identities picked by directory (personal key by default, work key via includeIf on the work folder); ~/.config/git links into dotconfigs, identity only in gitignored config-local/config-work; never sign with the encryption subkey
+- [Agent config record](~/.agents/memory/project-dotclaude-placeholder-filter.md) — ~/.claude links into the private config repo (bin/doctor --fix); gitleaks guards work terms (never print its rules); commit messages naming hook-bypass flags go through `-F <file>`; needs CLI 2.1.277+ for global instructions
+- **Split workflows into short stages:** One stage per multi-agent workflow launch, a handful of narrow agents each; cut wherever a result could change the next step (after review, after repair, before any history rewrite or live-config change) and report between stages, never one long chained run.
+- **Always sign commits:** Every pushed commit must be GPG-signed. Prefer plain `git commit`, which signs; plumbing (`git commit-tree`, scripted rebases) skips commit.gpgsign, so pass `-S` and check `git log --format=%G? -1 <sha>` prints `G` before pushing. API/MCP commits are signed by the host, not my key: say so when picking that route.
+- [Commit config changes right away](~/.agents/memory/feedback-commit-dotclaude-after-changes.md) — edit agent config and memory in the private config repo itself (also when an in-app save is refused); commit each change there at once, on the current branch, one per commit, repo subject style
