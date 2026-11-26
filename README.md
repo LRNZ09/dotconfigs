@@ -7,6 +7,8 @@ The configuration this machine's tools actually read. It lives under `configs/`,
 ~/.config/fish         →  <this clone>/configs/fish
 ~/.proto/.prototools   →  <this clone>/configs/proto/.prototools
 ~/.agents/agents.toml  →  <this clone>/configs/agents/agents.toml
+~/.claude/AGENTS.md    →  <this clone>/configs/agents/AGENTS.md
+~/.pi/agent/AGENTS.md  →  <this clone>/configs/agents/AGENTS.md
 ```
 
 proto and agents are the two tools whose paths are not under `~/.config`, because neither proto nor dotagents reads `XDG_CONFIG_HOME`, and the two whose links are on a file rather than a directory: proto's 2.3 GB store and dotagents' installed skills are the directories.
@@ -19,7 +21,7 @@ Ghostty is the exception. Its winning config path on macOS is `~/Library/Applica
 - **configs/fish** — the hand-written configuration only: `config.fish`, `fish_plugins`, three files under `conf.d/` and one function. Everything fisher or a tool generated is ignored on purpose — `fish_plugins` is the record, and those 84 plugin files are its build output. `fisher update` installs every plugin it lists — [INSTALL.md](INSTALL.md) step 5.
 - **configs/ghostty** — four settings, plus an optional per-machine include.
 - **configs/proto** — the global record, `.prototools`, nine pins — every toolchain this record owns. The 2.3 GB store itself stays outside the repo, at `~/.proto`.
-- **configs/agents** — `agents.toml`, the `@sentry/dotagents` user-scope record. The lock and the installed skills stay in `~/.agents`; the directory's README says why, and what not to run there.
+- **configs/agents** — `agents.toml`, the `@sentry/dotagents` user-scope record, and `AGENTS.md`, the global instructions and memory index that Claude Code and Pi both load (dotagents has no instruction-file support, so its two links are made by hand). The lock and the installed skills stay in `~/.agents`; the directory's README says why, and what not to run there.
 
 Deliberately not managed: **zed**, whose settings-sync extensions are in flight and would compete with anything versioned here; **opencode**, which has no binary installed anywhere on this machine — dotagents still writes its MCP config under `~/.config/opencode`, because the agents record keeps it as a target, but nothing there is managed here; **gh**, whose entire payload is `git_protocol: https` plus one alias; and **micro**, whose payload is literally `{}`.
 

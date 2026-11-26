@@ -17,13 +17,15 @@ On a fresh Mac, in order. Every step is idempotent except the links, which never
    - `chmod 700 .` — step 3 links `~/.config/git` and `~/.config/fish` into this directory, and a link is only as private as what it points to. `~/.config` is 700, but git doesn't record directory modes, so a fresh clone is 755 and anyone on the machine could read that config here.
    - `lefthook install` — so gitleaks scans each commit and each push here, not only in CI once the push is public.
 
-3. The four links and the ghostty include. `git` goes last on purpose: from the moment anything displaces `~/.config/git` until the link lands there is no global git config at all, so that window is kept to one command.
+3. The six links and the ghostty include. `git` goes last on purpose: from the moment anything displaces `~/.config/git` until the link lands there is no global git config at all, so that window is kept to one command.
 
    ```sh
-   mkdir -p ~/.config ~/.config/ghostty ~/.proto ~/.agents
+   mkdir -p ~/.config ~/.config/ghostty ~/.proto ~/.agents ~/.claude ~/.pi/agent
    ln -s "$PWD/configs/fish" ~/.config/fish
    ln -s "$PWD/configs/proto/.prototools" ~/.proto/.prototools
    ln -s "$PWD/configs/agents/agents.toml" ~/.agents/agents.toml
+   ln -s "$PWD/configs/agents/AGENTS.md" ~/.claude/AGENTS.md
+   ln -s "$PWD/configs/agents/AGENTS.md" ~/.pi/agent/AGENTS.md
    printf 'config-file = %s\n' "$PWD/configs/ghostty/config.ghostty" \
    	> ~/.config/ghostty/config.ghostty
    ln -s "$PWD/configs/git" ~/.config/git

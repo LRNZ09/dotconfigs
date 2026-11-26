@@ -31,7 +31,10 @@ setup_file() {
 	# dotagents' own root lookup. Its record is a single file for the same
 	# reason as proto's: DOTAGENTS_HOME relocates skills/ along with it.
 	AGENTS_ROOT="${DOTAGENTS_HOME:-$HOME/.agents}"
-	export REPO CONFIG_HOME RECORD PROTO_STORE AGENTS_ROOT
+	# Where Claude Code and Pi look for their global AGENTS.md.
+	CLAUDE_HOME="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+	PI_AGENT_DIR="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
+	export REPO CONFIG_HOME RECORD PROTO_STORE AGENTS_ROOT CLAUDE_HOME PI_AGENT_DIR
 	echo "# repo: $REPO" >&3
 	echo "# proto store: $PROTO_STORE" >&3
 	echo "# agents root: $AGENTS_ROOT" >&3
@@ -225,6 +228,16 @@ require_link() {
 	# included — writes a default config through the link into this repo, and
 	# the next install prunes every skill. git restore the record, then install.
 	assert_link "$AGENTS_ROOT/agents.toml" "$RECORD/agents/agents.toml"
+}
+
+@test "Claude Code's AGENTS.md links into this clone" {
+	# The global instructions and the memory index. With the target gone the
+	# agent starts with none of them and says nothing.
+	assert_link "$CLAUDE_HOME/AGENTS.md" "$RECORD/agents/AGENTS.md"
+}
+
+@test "Pi's AGENTS.md links into this clone" {
+	assert_link "$PI_AGENT_DIR/AGENTS.md" "$RECORD/agents/AGENTS.md"
 }
 
 @test "every skill in agents.lock is installed" {
