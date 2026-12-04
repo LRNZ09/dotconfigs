@@ -75,7 +75,7 @@ Notes use the neutral term; use your agent's tool for it.
 
 ### Feedback — Collaboration / workflow
 
-- **Write in my voice:** Anything posted under my name reads like I typed it: short, one point per sentence, contractions; no long sentence chaining changes and side effects, and never the "With X, Y, so Z" or "X, so Y" shape: split it into short sentences, what the reader sees first.
+- **Write in my voice:** Anything posted under my name reads like I typed it: short, one point per sentence, contractions; no long sentence chaining changes and side effects, and never the "With X, Y, so Z" shape: split it into short sentences, what the reader sees first.
 - [Code review style and tone](~/.agents/memory/feedback-code-review-style.md) — "We" + modals, never imperatives (non-blocking picked by certainty: can/could/might, "may want to"); Conventional Comments labels; plain brief English; explain why; code suggestion by default; no praise on my own PR
 - **Ticket is the only source of truth:** a PR comment or reply never restates or relays the ticket's acceptance criteria or comment decisions; flag such drafts and default them to skip. A review still checks the branch against the ticket and reports gaps to me.
 - **No em-dashes in chat/comms:** no `—`, `–` or `―` in chat, ticket or wiki text, PR descriptions or comments, or commit messages unless I ask; use commas, colons, parentheses or a new sentence (`-` is fine). Committed code, code comments and in-repo docs may keep them; don't scrub them or offer to.
