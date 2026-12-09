@@ -12,6 +12,7 @@ ruby = "4.0.5"
 rust = "1.97.0"
 yarn = "4.17.1"
 "cargo:cargo-dist" = "0.34.0"
+"npm:typescript-language-server" = "6.1.0"
 
 [settings]
 auto-clean = true
