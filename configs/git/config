@@ -95,8 +95,10 @@
 	helper =
 	helper = cache --timeout 21600	# six hours
 	helper = /Library/Developer/CommandLineTools/usr/libexec/git-core/git-credential-osxkeychain
-	helper = oauth
+	helper = /opt/homebrew/bin/git-credential-oauth
 	# Must stay last: stored credentials are checked before a new browser login.
+	# Full path: Homebrew runs git with a PATH that leaves out /opt/homebrew/bin,
+	# so a bare `oauth` is not found during `brew tap` and `brew update`.
 
 # GitHub HTTPS auth via gh's token. `!gh` (not an absolute path) keeps this
 # portable — gh is on $PATH via Homebrew (macOS) and Linuxbrew. The empty
