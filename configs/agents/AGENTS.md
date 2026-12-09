@@ -102,7 +102,7 @@ Notes use the neutral term; use your agent's tool for it.
 ### Feedback — Frontend / UI
 
 - **Frontend look comes from the skill:** Before you design or restyle a UI, load the `frontend-design` skill. A repo's design system wins over it.
-- **Render before layout decisions:** For how-it-looks choices, render real content next to the current version and open it before asking (ask once per session before the first browser open); re-render after each round that changes the look.
+- **Every visual choice gets a rendered comparison:** Before asking me any design or visual decision, render each option with real content side by side (plus the current version, if any) and open it; never ask from text or ASCII previews alone. Ask once per session before the first browser open; re-render after each round that changes the look.
 
 ### Feedback — Framework / library patterns
 
