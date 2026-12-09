@@ -155,6 +155,14 @@ msgs=$(git log --no-show-signature --format=%B $sha$not) || exit 1; \
 printf '%s' \"$msgs\" | /opt/homebrew/bin/gitleaks stdin --no-banner --redact -v --ignore-gitleaks-allow -c ~/.config/gitleaks/work.toml || exit 1; \
 done; :"
 
+# The personal-details guard, angerona, in every repo: refuses a push that
+# names me (my emails on a public remote; my home path, login or machine name
+# anywhere). `angerona setup` writes this block and `angerona doctor` checks
+# the value. Without angerona on the hook's PATH, every push is refused.
+[hook "angerona"]
+	event = pre-push
+	command = "f() { if command -v angerona >/dev/null 2>&1; then angerona check-push \"$@\"; else echo 'angerona not found, push refused: put it on the PATH git gives this hook, or remove hook.angerona from your global git config' >&2; return 1; fi; }; f"
+
 # Per-machine identity (signing key, etc.) — see config-local.example
 [include]
 	path = config-local
