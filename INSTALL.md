@@ -43,6 +43,8 @@ On a fresh Mac, in order. Every step is idempotent except the links, which never
 
    The git config also runs angerona before every push. Until step 5 installs it, git refuses every push.
 
+   `config-local` (the signing key) and `config-work` (the work identity under `~/Developer/work`) are not in the repo. Copy each `.example` file next to it and fill it in, as [configs/git/README.md](configs/git/README.md) says. Without `config-local`, commits are not signed. Without `config-work`, work repos use the personal identity, and the work-term guard refuses their commits.
+
 4. The toolchains:
 
    ```sh
