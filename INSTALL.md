@@ -54,10 +54,12 @@ On a fresh Mac, in order. Every step is idempotent except the links, which never
    ```fish
    curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source
    fisher update
+   grep -qx /opt/homebrew/bin/fish /etc/shells || echo /opt/homebrew/bin/fish | sudo tee -a /etc/shells
+   chsh -s /opt/homebrew/bin/fish
    cargo install --locked --git https://github.com/beautifoo/angerona
    ```
 
-   The last line installs angerona, the push guard from step 3. `angerona doctor` checks its hook.
+   The two lines after `fisher update` make Homebrew's fish the login shell. `chsh` refuses a shell that `/etc/shells` does not list, and the `grep` keeps a rerun from adding it twice. The last line installs angerona, the push guard from step 3. `angerona doctor` checks its hook.
 
    `fisher update` with no arguments is the command that reads `fish_plugins`: it installs what the file lists and this machine lacks, removes what it no longer lists, and moves the rest to the newest release its pin allows. It is also how a machine catches up after a pull changes the record.
 
