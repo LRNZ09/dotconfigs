@@ -93,10 +93,13 @@ Notes use the neutral term; use your agent's tool for it.
 - **Ask questions via the prompt:** Never end a turn with free-text questions, even in conversational skills. Each decision only I can make, or step only I can do, goes in a question prompt, recommended option first marked "(Recommended)"; resolve with tools what tools can. Put a draft to judge in the option preview; if one option in a question has a preview, give every option one.
 - **Ask as results land:** When several background agents run, put the questions for each finished one to me right away; don't hold them until the whole batch is done.
 - **Pseudocode for code changes:** Whenever proposing a code change or asking me to pick between code options, first show short pseudocode in the code's language, one per option, limited to the lines that differ (with today's code when that helps). When asking through the prompt, put it in the option preview.
-- **Render before layout decisions:** For how-it-looks choices, render real content next to the current version and open it before asking (ask once per session before the first browser open); re-render after each round that changes the look.
 - [Ask skill name + location first](~/.agents/memory/feedback-ask-skill-name-and-location.md) — before the first file, ask name, scope and home (public skills repo, team plugin, a repo's own skills, private config repo) in one question
 - [Edit skills in the source repo](~/.agents/memory/feedback-edit-skills-in-source-repo.md) — edit the source clone, never an installed copy (~/.agents/skills, plugin cache); installed copies update only through dotagents, after moving any hand-edits back to the source
 - **No private-project refs in public skills:** In public skill repos (beautifoo/skills) and other public artifacts, never name specific projects, repos, PRs or tickets; use placeholders (`<workspace>/<repo>`, `<ticket>`) and describe mechanisms generically. Private skill sources may name their project.
+
+### Feedback — Frontend / UI
+
+- **Render before layout decisions:** For how-it-looks choices, render real content next to the current version and open it before asking (ask once per session before the first browser open); re-render after each round that changes the look.
 
 ### Feedback — Framework / library patterns
 
