@@ -54,6 +54,7 @@
 [user]
 	email = 13508373+LRNZ09@users.noreply.github.com
 	name = Lorenzo Pieri
+	useConfigOnly = true
 
 # Aliases
 # fixup <commit>: commit staged changes as a fixup for <commit>, then immediately
