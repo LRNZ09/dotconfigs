@@ -175,10 +175,11 @@ require_link() {
 
 	# Top-level keys only: in TOML everything before the first table belongs to
 	# the root. A trailing comment is stripped first, or `node = "26.5.0" # keep`
-	# yields a version of 26.5.0#keep. No version string contains a #.
+	# yields a version of 26.5.0#keep. No version string contains a #. A
+	# backend pin's key is quoted: "npm:typescript-language-server".
 	local pins tool ver manifest missing=0 checked=0
 	pins=$(awk '/^\[/ { exit }
-	            /^[A-Za-z]/ && /=/ { sub(/#.*/, ""); gsub(/["[:space:]]/, "")
+	            /^["A-Za-z]/ && /=/ { sub(/#.*/, ""); gsub(/["[:space:]]/, "")
 	                                 n = index($0, "=")
 	                                 if (n > 1 && length($0) > n)
 	                                     print substr($0, 1, n - 1), substr($0, n + 1) }' \
@@ -192,7 +193,10 @@ require_link() {
 		checked=$((checked + 1))
 		# manifest.json rather than tools/<tool>/<version>/: measured, tools/rust
 		# holds only manifests, because proto's rust support defers to ~/.rustup.
-		manifest="$PROTO_STORE/tools/$tool/manifest.json"
+		# A backend tool's directory swaps the colon for two underscores:
+		# measured, "npm:typescript-language-server" is in
+		# tools/npm__typescript-language-server.
+		manifest="$PROTO_STORE/tools/${tool/:/__}/manifest.json"
 		# A pin may be a prefix: `proto pin node 22` writes "22" while the
 		# manifest records "22.23.1". Matching on "$ver." rather than a bare
 		# prefix keeps 2 from matching 22.23.1. jq, not grep: the manifest
