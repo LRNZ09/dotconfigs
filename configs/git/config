@@ -176,3 +176,7 @@ done; :"
 # The private dotclaude may name work terms too.
 [includeIf "gitdir:~/Developer/LRNZ09/dotclaude/"]
 	path = gitleaks-off
+
+# Personal sprint demo decks name work terms too.
+[includeIf "gitdir:~/Developer/LRNZ09/sprint-demos/"]
+	path = gitleaks-off
