@@ -113,9 +113,11 @@
 
 [url "https://bitbucket.org/"]
 	insteadOf = ssh://git@bitbucket.org/
+	insteadOf = ssh://git@ssh.bitbucket.org/
 
 [url "git+https://bitbucket.org/"]
 	insteadOf = git+ssh://git@bitbucket.org/
+	insteadOf = git+ssh://git@ssh.bitbucket.org/
 
 [url "https://github.com/"]
 	insteadOf = git@github.com:
