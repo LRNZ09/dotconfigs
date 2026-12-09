@@ -27,7 +27,7 @@ Deliberately not managed: **zed**, whose settings-sync extensions are in flight 
 
 ## A fresh machine
 
-The commands are in [INSTALL.md](INSTALL.md): the prerequisites, `chmod 700` and `lefthook install`, the four links and the ghostty include, the toolchains, fisher and the login shell, the skills, and `bin/doctor` to verify. Seven steps, run once per machine.
+The commands are in [INSTALL.md](INSTALL.md): the prerequisites, `chmod 700` and `lefthook install`, the six links and the ghostty include, the toolchains, fisher and the login shell, the skills, and `bin/doctor` to verify. Seven steps, run once per machine.
 
 `bin/doctor` is the part that runs again — see "The hazard of a linked directory" below for why it exists.
 
