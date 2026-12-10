@@ -72,7 +72,7 @@ Notes use the neutral term; use your agent's tool for it.
 - **Commit scope and subject case:** Scope a conventional commit with a package, workspace or area name, or leave it empty; never the ticket key. Start the subject lowercase, `/implement` commits too; that beats the commit skill's "capitalize it".
 - **Worktrees go in the scratchpad:** Put throwaway git worktrees and checkouts in the session scratchpad with an obviously temporary name, never next to my real checkouts; `git worktree remove` once the branch is pushed.
 - **No unilateral git recovery:** Treat the branch as intended even when a commit looks missing or a change looks dropped. Surface it and ask before any rebase, reset or amend; rewrite history only when told.
-- **rebase.updateRefs moves backup branches:** Back up with a tag or the old hash, never a branch, and pass `--no-update-refs` on every rebase you run or give me.
+- **Back up rebases with the old hash:** never a branch (`rebase.updateRefs` moves it) or a tag (tags are signed, so `push.followTags` can push one, and `fetch.pruneTags` deletes a local-only one on fetch). Pass `--no-update-refs` on every rebase you run or give me.
 
 ### Feedback — Collaboration / workflow
 
