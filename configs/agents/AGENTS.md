@@ -54,7 +54,6 @@ Notes use the neutral term; use your agent's tool for it.
 - **No stringified-JS embedding:** Never make runnable code with `fn.toString()` or by concatenating code into a `<script>`; use bundled modules, static script assets or the edge, and interpolate only data via `JSON.stringify`. Unavoidable pre-paint inline script: a small hand-written string. Legacy copies are no license.
 - **async/await over .then/.catch:** Never chain promises; use `await` with try/catch, and for fire-and-forget from sync code a local async arrow invoked with `void`. Scan new code for `.then(`/`.catch(` before calling it done.
 - **Prefer async variants:** When an API has a sync and an async twin, use the async one; a sync call plus a manual flush is the smell. Under Vitest fake timers use `vi.waitFor`, never Testing Library's `waitFor`.
-- **Branching over lookup maps:** When building one of several things from a discriminant, write explicit if/else unless every branch takes the same arguments.
 - **== null for nullish checks:** Always `x == null` / `x != null`; never `isNil()` nor `=== null || === undefined`. Convert old `isNil` calls only on lines already being touched. If the repo's `eqeqeq` rule forbids `== null`, raise it with me instead of using a helper.
 - **Declarative over imperative:** In new code and review suggestions, prefer expressions, array methods and `const` over loops that mutate state. Exception: a hot path where the declarative form worsens complexity. Leave existing loops alone unless already reworking them.
 
