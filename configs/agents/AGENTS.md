@@ -70,7 +70,7 @@ Notes use the neutral term; use your agent's tool for it.
 - [Atomic, healthy, sequential commits](~/.agents/memory/feedback-atomic-commits.md) — One self-contained change per commit, lint/tsc/tests green at every commit, dependency-ordered; a prep refactor is its own commit, and a breaking migration splits via expand/contract
 - **Commit after each step:** Once a step of a task is done and verified green, commit it locally right away, without waiting to be asked; keep each commit atomic. Still hold push, PRs and publishing until told.
 - **Commit scope and subject case:** Scope a conventional commit with a package, workspace or area name, or leave it empty; never the ticket key. Start the subject lowercase, `/implement` commits too; that beats the commit skill's "capitalize it".
-- **Worktrees go in the scratchpad:** Put throwaway git worktrees and checkouts in the session scratchpad with an obviously temporary name, never next to my real checkouts; `git worktree remove` once the branch is pushed.
+- **Worktrees go in the scratchpad:** Put throwaway git worktrees and checkouts in the session scratchpad with an obviously temporary name, never inside or next to my real checkouts (no `.worktrees/` or `.claude/worktrees/`); `git worktree remove` once the branch is pushed.
 - **No unilateral git recovery:** Treat the branch as intended even when a commit looks missing or a change looks dropped. Surface it and ask before any rebase, reset or amend; rewrite history only when told.
 - **Back up rebases with the old hash:** never a branch (`rebase.updateRefs` moves it) or a tag (tags are signed, so `push.followTags` can push one, and `fetch.pruneTags` deletes a local-only one on fetch). Pass `--no-update-refs` on every rebase you run or give me.
 
