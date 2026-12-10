@@ -40,7 +40,7 @@ Notes use the neutral term; use your agent's tool for it.
 - **Test all enum/roster values:** Parameterize tests of behavior keyed on a closed set over every value with `it.each(Object.values(Enum))`, even when the code path ignores the value; keep the set as one runtime source (string enum or `as const` tuple) and apply it to every sibling suite.
 - **Vitest titles are string literals:** Pass a string literal to `describe`/`it`/`test` and their `.each`/`.skip`/`.only` variants, never `fn.name`.
 - **Fake timers, never real setTimeout:** In tests never wait with a real `setTimeout`; use `vi.useFakeTimers()`/`vi.useRealTimers()` in before/afterEach and `await vi.runOnlyPendingTimersAsync()` or `advanceTimersByTimeAsync(ms)`. Check new specs for it.
-- **Prefer fast-check property tests:** When a unit has real invariants, add property tests beside example tests; in Vitest use `@fast-check/vitest` (`import { fc, it }`), not raw `fast-check`. One `it.prop` and one `expect` per test, no manual `fc.assert`.
+- **Prefer fast-check property tests:** When a unit has real invariants, add property tests beside example tests, one property and one `expect` per test. In Vitest use `@fast-check/vitest` (`import { fc, it }`, then `it.prop`), not raw `fast-check` with a manual `fc.assert`.
 
 ### Feedback — TypeScript / JS style
 
