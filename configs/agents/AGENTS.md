@@ -76,7 +76,7 @@ Notes use the neutral term; use your agent's tool for it.
 
 ### Feedback — Collaboration / workflow
 
-- **Write in my voice:** Anything posted under my name reads like I typed it: short, one point per sentence, contractions; no long sentence chaining changes and side effects, and never the "With X, Y, so Z" shape: split it into short sentences, what the reader sees first.
+- **Write in my voice:** Anything posted under my name reads like I typed it: short, one point per sentence; no long sentence chaining changes and side effects, and never the "With X, Y, so Z" shape: split it into short sentences, what the reader sees first. Thread replies, Slack and chat use contractions; technical text follows STE (below), which has none.
 - [Demo notes in my spoken voice](~/.agents/memory/feedback-demo-notes-spoken-voice.md) — sprint demo speaker notes: short "So"/"And" lines, the bug as a story, demo talk that points at the screen; a needed condition goes inside the main sentence
 - [Code review style and tone](~/.agents/memory/feedback-code-review-style.md) — "We" + modals, never imperatives (non-blocking picked by certainty: can/could/might, "may want to"); Conventional Comments labels; plain brief English; explain why; code suggestion by default; no praise on my own PR
 - **Ticket is the only source of truth:** a PR comment or reply never restates or relays the ticket's acceptance criteria or comment decisions; flag such drafts and default them to skip. A review still checks the branch against the ticket and reports gaps to me.
