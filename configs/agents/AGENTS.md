@@ -29,7 +29,7 @@ Notes use the neutral term; use your agent's tool for it.
 ## Global memory
 
 - My general preferences are lines here and notes in `~/.agents/memory/` (a link to my private notes), which no project's own memory loads, so their index lives here, where every session of every agent sees it. Read a note before acting on a task its line matches.
-- **Saving memory (Claude Code):** save each new preference as a note in `~/.agents/memory/` plus its index line here; commit the note in dotclaude and this file in dotconfigs right away, one change per commit, and push neither until I say so. Index lines never name the employer: the term guard blocks the push.
+- **Saving memory (Claude Code):** save each new preference as a line here, or as a note in `~/.agents/memory/` plus its index line when one line is not enough; a work-only preference's line goes in `~/Developer/work/AGENTS.md` instead (its note still in `~/.agents/memory/`). Commit as "Commit config changes right away" says, and push neither repo until I say so. Index lines here never name the employer: the term guard refuses the commit and the push.
 - **Saving memory (Pi):** save with pi-memory (`~/.pi/agent/memory`); fix a wrong line or note here only by the same commit rules.
 - **Pi's memory:** read `~/.pi/agent/memory/MEMORY.md` when a task may touch what Pi learned.
 - **Work rules:** before any task that touches a repo under `~/Developer/work`, or Jira, Confluence or Bitbucket, read `~/Developer/work/AGENTS.md`, even when the session started elsewhere.
