@@ -8,7 +8,7 @@ These settings are applied to all projects.
 
 ## Commands for me to run
 
-- My shell is fish. When I have to run something myself, give plain commands I can copy and paste straight into fish: one command per line, full paths, no `bash -c` wrapper, no bash-only loops or heredocs, and no script file to run.
+- My shell is fish. When I have to run something myself, give plain commands I can copy and paste straight into fish: one command per line, full paths, no `bash -c` wrapper, no bash-only loops or heredocs, and no script file to run. Claude Code's `!` prefix runs a command in zsh, so one I may run that way must also work in zsh: `"$(...)"` for substitution, sed/grep rather than `string`.
 
 ## Installing skills
 
