@@ -101,7 +101,7 @@ Notes use the neutral term; use your agent's tool for it.
 - **Ask as results land:** When several background agents run, put the questions for each finished one to me right away; don't hold them until the whole batch is done.
 - **Pseudocode for code changes:** Whenever proposing a code change or asking me to pick between code options, first show short pseudocode in the code's language, one per option, limited to the lines that differ (with today's code when that helps). When asking through the prompt, put it in the option preview.
 - [Ask skill name + location first](~/.agents/memory/feedback-ask-skill-name-and-location.md) — before the first file, ask name, scope and home (public skills repo, team plugin, a repo's own skills, private config repo) in one question
-- [Edit skills in the source repo](~/.agents/memory/feedback-edit-skills-in-source-repo.md) — edit the source clone, never an installed copy (~/.agents/skills, plugin cache); installed copies update only through dotagents, after moving any hand-edits back to the source
+- [Edit skills in the source repo](~/.agents/memory/feedback-edit-skills-in-source-repo.md) — edit the source clone, never an installed copy (~/.agents/skills, plugin cache); a directory marketplace runs live from its clone, so check readFromFolder before calling a plugin stale; installed copies update only through dotagents, after moving any hand-edits back to the source
 - **No private-project refs in public skills:** In public skill repos (beautifoo/skills) and other public artifacts, never name specific projects, repos, PRs or tickets; use placeholders (`<workspace>/<repo>`, `<ticket>`) and describe mechanisms generically. Private skill sources may name their project.
 
 ### Feedback — Frontend / UI
