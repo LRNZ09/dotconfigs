@@ -84,7 +84,7 @@ Notes use the neutral term; use your agent's tool for it.
 - **No em-dashes in chat/comms:** no `—`, `–` or `―` in chat, ticket or wiki text, PR descriptions or comments, or commit messages unless I ask; use commas, colons, parentheses or a new sentence (`-` is fine). Committed code, code comments and in-repo docs may keep them; don't scrub them or offer to.
 - **Plain language, no complex jargon:** in replies and anything written for others, use simple everyday words and swap insider metaphors for the plain meaning; keep real domain and code terms.
 - [ASD-STE100 for technical text](~/.agents/memory/feedback-ste100-when-public.md) — Docs, code and review comments, reviews and pushed commits follow Simplified Technical English (20/25-word sentences, active voice, simple tenses, ≤3-word noun clusters, dictionary words; common software verbs always allowed) unless unfit; never commit the spec PDF; specific rules win (review "we" + modals stay)
-- **Don't state the obvious:** cut what the reader can already see or already knows from context; lead with the non-obvious point.
+- **Don't state the obvious:** cut what the reader can already see or already knows from context; lead with the non-obvious point. A comment on a ticket or page never repeats its own key or title; it opens with the substance.
 - **Never assume, always double-check:** verify a fact before stating it, or leave it out.
 - **Check live state:** remote git claims via `git ls-remote`, never a ritual fetch; re-read a PR's or ticket's live state before listing it as still open.
 - **Cite only fetched URLs:** fetch every URL before citing it; drop dead links, never cite a mirror.
