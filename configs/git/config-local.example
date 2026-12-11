@@ -1,7 +1,11 @@
-# Copy to `config-local` (git-ignored) to set your per-machine signing identity.
+# Copy to `config-local` (git-ignored) to set your per-machine identity.
 # Loaded unconditionally via the [include] rule in `config`, so it applies
 # everywhere unless a later [includeIf] (e.g. config-work) overrides it.
+# `config` sets user.useConfigOnly, so without a name and email here git
+# refuses to commit.
 [user]
+	name = Your Name
+	email = you@users.noreply.github.com
 	signingkey = YOUR_GPG_KEY_ID
 
 # Signing lives here too, so it's only enabled on machines that have a key.
@@ -15,3 +19,8 @@
 # public key (or its path) above.
 # [gpg]
 # 	format = ssh
+
+# Does a tool keep work repos outside ~/Developer/work? Load the work identity
+# there too. Keep such rules last, so config-work overrides the lines above.
+# [includeIf "gitdir:~/path/to/that/folder/"]
+# 	path = config-work

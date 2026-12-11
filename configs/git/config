@@ -50,9 +50,12 @@
 [commit]
 	verbose = true
 
+# The name and email are in config-local, not here. Some tools read
+# `git config --global --get user.email`, which skips include files. They copy
+# the result into GIT_AUTHOR_* and GIT_COMMITTER_*, and those variables
+# override the name and email that an [includeIf] below sets. This file holds
+# no email, so such tools find none.
 [user]
-	email = 13508373+LRNZ09@users.noreply.github.com
-	name = Lorenzo Pieri
 	useConfigOnly = true
 
 # Aliases
@@ -128,8 +131,9 @@
 # The work-term guard, gitleaks, in every repo: refuses a commit or push that
 # names a term on its private list or holds a secret
 # (~/.config/gitleaks/work.toml, which extends default.toml's built-in secret
-# rules). config-work switches it off under ~/Developer/work, and gitleaks-off
-# in dotclaude. bin/gitleaks-hooks.bats tests these hooks.
+# rules). config-work switches it off in work repos (see the includeIf rules
+# below), and gitleaks-off in dotclaude and sprint-demos.
+# bin/gitleaks-hooks.bats tests these hooks.
 [hook "gitleaks-msg"]
 	event = commit-msg
 	command = /opt/homebrew/bin/gitleaks dir --no-banner --redact -v --ignore-gitleaks-allow -c ~/.config/gitleaks/work.toml

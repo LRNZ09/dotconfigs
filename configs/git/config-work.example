@@ -1,5 +1,6 @@
 # Copy to `config-work` (git-ignored) to set your per-directory work identity.
-# Loaded via the [includeIf "gitdir:~/Developer/work/"] rule in `config`.
+# Loaded via the [includeIf "gitdir:~/Developer/work/"] rule in `config`, and
+# for any other folder that config-local points at.
 [user]
 	email = you@work.example
 	signingkey = YOUR_GPG_KEY_ID

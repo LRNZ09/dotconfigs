@@ -33,7 +33,7 @@ The commands are in [INSTALL.md](INSTALL.md): the prerequisites, `chmod 700` and
 
 ## Per-machine settings
 
-- **git** — `configs/git/config-local`, untracked and included last, so it wins. Copy it from `configs/git/config-local.example`. Work identity goes in `configs/git/config-work`, which loads only inside `~/Developer/work/`; for that to match, that directory must be real all the way down and work repos must physically live inside it.
+- **git** — `configs/git/config-local`, untracked, holds the name, email and signing key. Copy it from `configs/git/config-local.example`. Work identity goes in `configs/git/config-work`. It loads inside `~/Developer/work/`, and in any folder that `config-local` adds a rule for, and there it overrides `config-local`. For that to match, the folder must be real all the way down and the repos must physically live inside it.
 - **fish** — any new `conf.d/*.fish` file is machine-local by default: the allow-list in `.gitignore` ignores everything under `configs/fish/` it does not name. Such a file is invisible to a bare `git status` — not even as untracked — so `git status --ignored configs/fish` is how to find one, and a `.gitignore` negation is how to promote it into the record.
 - **ghostty** — `~/.config/ghostty/local.ghostty`. The repo's config ends with an optional include of it, so a machine without one loads nothing and says nothing.
 - **proto** — per-project pins belong in that project's own `.prototools`; the record here, `configs/proto/.prototools`, is only the global fallback proto uses when no project pin applies.
