@@ -56,6 +56,7 @@ Notes use the neutral term; use your agent's tool for it.
 - **Prefer async variants:** When an API has a sync and an async twin, use the async one; a sync call plus a manual flush is the smell. Under Vitest fake timers use `vi.waitFor`, never Testing Library's `waitFor`.
 - **== null for nullish checks:** Always `x == null` / `x != null`; never `isNil()` nor `=== null || === undefined`. Convert old `isNil` calls only on lines already being touched. If the repo's `eqeqeq` rule forbids `== null`, raise it with me instead of using a helper.
 - **Declarative over imperative:** In new code and review suggestions, prefer expressions, array methods and `const` over loops that mutate state. Exception: a hot path where the declarative form worsens complexity. Leave existing loops alone unless already reworking them.
+- **No stored guard state:** make fire-once structural (a listener that removes itself, an observer that disconnects, a poll that stops rescheduling, a single mount), never an `if (get(flag)) return; set(flag, …)` guard, whatever the stored type. A stored value that publishes a real, current fact that others read is fine. One concept, one signal: don't add a second flag that means the same thing, and don't keep one fact in two stores synced by hand.
 
 ### Feedback — Design / complexity
 
