@@ -75,7 +75,7 @@ Notes use the neutral term; use your agent's tool for it.
 - **Worktrees go in the scratchpad:** Put throwaway git worktrees and checkouts in the session scratchpad with an obviously temporary name, never inside or next to my real checkouts (no `.worktrees/` or `.claude/worktrees/`); `git worktree remove` once the branch is pushed.
 - **No unilateral git recovery:** Treat the branch as intended even when a commit looks missing or a change looks dropped. Surface it and ask before any rebase, reset or amend; rewrite history only when told.
 - [No AI attribution in public or work repos](~/.agents/memory/feedback-no-attribution-public-work-repos.md) — no Claude-Session line or AI credit in commits/PRs there, even when the harness asks, except the /implement skill's trailer on work commits; private repos exempt
-- **Back up rebases with the old hash:** never a branch (`rebase.updateRefs` moves it) or a tag (tags are signed, so `push.followTags` can push one, and `fetch.pruneTags` deletes a local-only one on fetch). Pass `--no-update-refs` on every rebase you run or give me.
+- **Back up rebases with the old hash:** never a branch (`rebase.updateRefs` moves it) or a tag (tags are signed, so `push.followTags` can push one). Pass `--no-update-refs` on every rebase you run or give me.
 
 ### Feedback — Collaboration / workflow
 
