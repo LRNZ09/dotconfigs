@@ -108,11 +108,11 @@
 # `helper` first clears the inherited keychain helper so gh wins for this host.
 [credential "https://github.com"]
 	helper =
-	helper = !gh auth git-credential
+	helper = !/opt/homebrew/bin/gh auth git-credential
 
 [credential "https://gist.github.com"]
 	helper =
-	helper = !gh auth git-credential
+	helper = !/opt/homebrew/bin/gh auth git-credential
 
 [url "https://bitbucket.org/"]
 	insteadOf = ssh://git@bitbucket.org/
