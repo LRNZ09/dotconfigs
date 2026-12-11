@@ -116,7 +116,7 @@ Notes use the neutral term; use your agent's tool for it.
 
 ### Reference
 
-- [Git signing setup](~/.agents/memory/reference-git-signing-setup.md) — two GPG identities picked by directory (personal key by default, work key via includeIf on the work folder); ~/.config/git links into dotconfigs, identity only in gitignored config-local/config-work; never sign with the encryption subkey
+- [Git signing setup](~/.agents/memory/reference-git-signing-setup.md) — two GPG identities picked by directory (personal key by default, work key via includeIf on the work folders); ~/.config/git links into dotconfigs, identity only in gitignored config-local/config-work; never sign with the encryption subkey
 - [Agent config record](~/.agents/memory/project-dotclaude-placeholder-filter.md) — ~/.claude links into the private config repo (bin/doctor --fix); gitleaks guards work terms (never print its rules); commit messages naming hook-bypass flags go through `-F <file>`; needs CLI 2.1.277+ for global instructions
 - **Claude Code's Bash tool runs zsh:** an unquoted `$var` does not word-split, so pass lists as arrays (`"${arr[@]}"`); `$ref:path` applies zsh modifiers and can fail silently (`git show $b:path` printed the commit patch, not the file), so write `"${ref}:path"`.
 - **Subagents start in my checkout:** a subagent's cwd is the session's primary directory, even when told to work in a clone. In each agent prompt, require `cd <clone>` in every shell call and absolute scratchpad paths for every output file (`curl -o`, `--output-file`, logs); afterwards check `git status --short` in my checkout for strays.
