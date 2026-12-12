@@ -73,7 +73,15 @@ On a fresh Mac, in order. Every step is idempotent except the links, which never
    npx @sentry/dotagents --user install
    ```
 
-7. Verify:
+7. The macOS settings. Quit Safari, Mail, Calendar and Music first, because they overwrite their settings when they quit. Run it in fish: two of its lines use fish quoting.
+
+   ```fish
+   fish configs/macos/defaults.fish
+   ```
+
+   Its last lines restart the Dock, Finder and the menu bar. Then log out and back in once, because the keyboard, quote and language settings take effect only after a new login. Safari and Mail keep their settings in sandboxed folders, so the terminal needs Full Disk Access (System Settings > Privacy & Security), or their lines fail with "Could not write domain". `bin/doctor` does not check these settings.
+
+8. Verify:
 
    ```sh
    ./bin/doctor
