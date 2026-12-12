@@ -23,6 +23,7 @@
 !/configs/fish/conf.d/android.fish
 !/configs/fish/conf.d/proto.fish
 !/configs/fish/conf.d/rustup.fish
+!/configs/fish/conf.d/todo.fish
 /configs/fish/functions/*
 !/configs/fish/functions/gfu.fish
 
